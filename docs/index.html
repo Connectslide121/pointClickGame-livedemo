@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Here Be Nothing</title>
+    <meta name="theme-color" content="#17101f" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icon.png" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <style>html,body{color:#f8ecc8;background:#17101f;height:100%;margin:0;overflow:hidden}body>canvas{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:none;width:100%;height:100%;position:fixed;inset:0}.heard{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}.loading{aspect-ratio:16/9;width:min(100vw,177.778vh);margin:auto;transition:opacity .25s;animation:.3s .25s both appear;position:fixed;inset:0}.loading img,.loading canvas{width:100%;height:100%;image-rendering:pixelated;position:absolute;inset:0}.loading .course{clip-path:inset(0 calc(64% - var(--there,0) * 52%) 0 0);transition:clip-path .4s}.loading .needle{aspect-ratio:1;width:12.5%;image-rendering:pixelated;background:url(loading-needle.png) 0 0/900% 100%;animation:1.7s steps(9,jump-none) infinite alternate seek;position:absolute;top:43.333%;left:19.375%}.ready .loading{opacity:0;pointer-events:none;animation:none}.lost .loading,.lost .turn{display:none}.word{text-align:center;margin:0;padding:0 2em;font:1.1rem/1.5 Georgia,serif;position:fixed;inset:auto 0 45%}.word[hidden]{display:none}.turn{width:100%;height:100%;color:inherit;touch-action:manipulation;background:#17101f;border:0;border-radius:0;padding:0;position:fixed;inset:0}.turn[hidden]{display:none}.turn:focus-visible{outline-offset:-8px;outline:3px solid #fbe486}.turn span{aspect-ratio:9/16;width:min(100vw,56.25vh);image-rendering:pixelated;background:url(turn.png) 0 0/100% 100%;margin:auto;position:absolute;inset:0}.turn i{aspect-ratio:1;width:66.667%;image-rendering:pixelated;background:url(turn-telephone.png) 0 0/900% 100%;animation:4.2s infinite turn;position:absolute;top:19.375%;left:16.667%}@keyframes seek{to{background-position-x:100%}}@keyframes appear{0%{opacity:0}}@keyframes turn{0%,22%{background-position-x:0;animation-timing-function:steps(9,jump-none)}45%,to{background-position-x:100%}}@media (prefers-reduced-motion:reduce){.loading,.loading .course,.loading .needle,.turn i{transition:none;animation:none}.turn i{background-position-x:100%}}</style>
+    <script>
+      function lost() {
+        const word = document.querySelector('.word');
+        word.textContent = 'The game could not be loaded. Load the page again to try once more.';
+        word.hidden = false;
+        document.body.classList.add('lost');
+      }
+      // when not even the game's own script comes
+      addEventListener('error', ({ target }) => target.tagName === 'SCRIPT' && lost(), true);
+    </script>
+    <script type="module" crossorigin src="./assets/index-BU2EqbK7.js"></script>
+  </head>
+  <body>
+    <canvas
+      role="application"
+      tabindex="0"
+      autofocus
+      aria-label="The game. Arrow keys choose something, Enter uses it, L looks at it, B opens the bag, N the notebook, H asks for advice, Space shows everything there is, full stop skips a line, Escape goes back or pauses."
+    ></canvas>
+    <div class="loading" role="progressbar" aria-label="The game is loading">
+      <img src="loading.png" alt="" />
+      <img class="course" src="loading-course.png" alt="" />
+      <div class="needle"></div>
+    </div>
+    <button class="turn" type="button" aria-label="This sea is wider than it is high. Would you turn the telephone? Or tap, and we sail like this." hidden>
+      <span><i></i></span>
+    </button>
+    <div class="heard" role="log" aria-live="polite"></div>
+    <p class="word" role="alert" hidden></p>
+    <noscript><p class="word">The game needs JavaScript. Switch it on for this page, and load it again.</p></noscript>
+  </body>
+</html>
